@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "draft",
+  "status": "confirmed",
   "device": "general",
   "checkedVersion": "v001",
   "sources": [
@@ -9,15 +9,15 @@
       "kind": "approved",
       "source": "webapp-kit/design.md",
       "section": "適用範圍與裝置優先順序",
-      "scope": "一般全裝置工具的共同起點",
-      "reason": "依實際用途確認輸入與支援範圍",
+      "scope": "印度德里地鐵 DMRC（2025-08-25 生效費率）智慧卡 10%+10% 離峰折扣 vs 單程代幣／QR 與週日／國定假日費率之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
       "version": "R219 r3"
     }
   ],
   "tasks": [
     {
-      "id": "main",
-      "name": "完成一次主要操作",
+      "id": "in-delhi-metro-fare-comparison",
+      "name": "切換 DMRC 6 段距離費率（0–2 至 >32 km）、週一至週六尖峰／混合／離峰時段、4 種德里通勤預設與週一至週六／週日天數，核對 30 天與 360 天精確派薩金額、20% 離峰折扣與三向成本比較條",
       "sources": [
         "devices"
       ],
@@ -37,9 +37,9 @@
             "max": [1024, 1366]
           },
           "dpr": [1],
-          "minimum": "可觸控並讀到結果",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "行動直向操作"
+          "minimum": "頂列 ≤ 56px，首屏即見 30 天智慧卡費用、相較單程票省下金額、三向成本比較條與離峰額外折扣",
+          "fallback": "保留完整整數輸入、加減步進與純文字複製區",
+          "reason": "德里通勤族於手機在車站儲值智慧卡或調整通勤出站時段前快速試算"
         },
         {
           "id": "landscape",
@@ -56,9 +56,9 @@
             "max": [1366, 1024]
           },
           "dpr": [1],
-          "minimum": "可觸控並讀到結果",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "旋轉後仍可完成操作"
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
         },
         {
           "id": "desktop",
@@ -76,9 +76,9 @@
             "max": [1920, 1080]
           },
           "dpr": [1],
-          "minimum": "可用滑鼠或鍵盤操作",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "桌面與分割視窗"
+          "minimum": "1280×800 左輸入右結果雙欄一屏收盡，支援鍵盤輸入、UTF-8 CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器規劃德里 NCR（Noida / Gurugram）每月與年度地鐵通勤預算"
         }
       ]
     }

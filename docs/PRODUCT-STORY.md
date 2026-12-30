@@ -1,33 +1,4 @@
-# in-delhi-metro 產品原創理念與公關交接
+# `in-delhi-metro` Product Story
 
-本檔會公開。只寫已核准公開的內容，不填私人紀錄、內部路徑或未核准引言。不確定時留白，不得編造。
-
-## 一、產品定位
-
-## 二、創作者原話
-
-<!-- 僅限已准公開逐字引用者，保留原文、日期、公開來源及確認狀態。只准改寫的內容放入下節。 -->
-
-## 三、開發動機
-
-## 四、獨特設計
-
-<!-- 區分使用情境和已實作能力，附版本、可重現步驟與公開證據。 -->
-
-## 五、刻意取捨
-
-## 六、公關應強調
-
-## 七、公關不得誤述
-
-<!-- 適用範圍、前提、限制、資料處理和必要的官方依據。 -->
-
-## 八、特色示範建議
-
-## 九、待確認構想
-
-<!-- 只記可公開討論的構想，不能當成已提供功能。 -->
-
-## 十、修訂紀錄
-
-<!-- 日期、變更原因、被取代的公開決定。 -->
+- **Problem**: Following DMRC's August 25, 2025 fare revision (first since 2017), Delhi NCR commuters need a clear, offline tool to compare Single Token/QR fares against DMRC Smart Card / NCMC's 10% base discount, 20% (10%+10%) Mon–Sat off-peak discount, and Sunday/National Holiday slabs (lower base fares, 10% card discount, no extra off-peak stacking).
+- **Solution**: A 100% local, zero-login bilingual (`hi` / `en`) calculator using exact `BigInt` paise arithmetic, independent single-step 30-day & 360-day trip rounding, scenario-accurate ₹50 deposit payback trips, and 4 realistic Delhi NCR commuter profiles.

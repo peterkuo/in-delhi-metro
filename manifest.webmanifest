@@ -1,12 +1,12 @@
 {
-  "name": "in-delhi-metro",
-  "short_name": "in-delhi-metro",
-  "lang": "en",
+  "name": "Delhi Metro Fare & Smart Card Calculator",
+  "short_name": "Delhi Metro",
+  "lang": "hi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
   "icons": [
     {
       "src": "./icons/app-192.png",

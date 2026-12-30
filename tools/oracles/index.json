@@ -1,0 +1,860 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "in-delhi-metro",
+  "cases": [
+    {
+      "id": "IN-DMRC-01-DAILY-OFFICE-PEAK",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-Slab-12-21km-Peak-10pct"
+      ],
+      "input": {
+        "distanceSlab": "km12_21",
+        "timingProfile": "peak",
+        "monSatDays": "5",
+        "sundayDays": "0",
+        "extraTrips30d": "2"
+      },
+      "expected": {
+        "normalBasePaise": "4300",
+        "sundayBasePaise": "3200",
+        "normalCardPeakPaise": "3870",
+        "normalCardOffPeakPaise": "3440",
+        "sundayCardPaise": "2880",
+        "weeklyCommuteDays": "5",
+        "monSatTrips30d": "43",
+        "normalTrips30d": "45",
+        "sundayTrips30d": "0",
+        "totalTrips30d": "45",
+        "offPeakTrips30d": "0",
+        "peakNormalTrips30d": "45",
+        "tokenTotalPaise": "193500",
+        "cardPeakTotalPaise": "174150",
+        "cardOffPeakTotalPaise": "154800",
+        "selectedCardTotalPaise": "174150",
+        "savingsVsTokenPaise": "19350",
+        "offPeakBonusEarnedPaise": "0",
+        "offPeakUpsidePaise": "19350",
+        "bestCostPaise": "154800",
+        "cheapestOptionCode": "2",
+        "costPerTripPaise": "3870",
+        "annualSelectedCardPaise": "2082060",
+        "annualSavingsVsTokenPaise": "231340",
+        "depositPaybackTrips": "12"
+      },
+      "derivation": [
+        "DMRC 12-21 km slab (effective 2025-08-25): Normal Rs 43.00 (4300p), Smart Card Peak -10% = Rs 38.70 (3870p), Off-Peak -20% (10%+10%) = Rs 34.40 (3440p).",
+        "5 Mon-Sat d/wk: 30d = round_half_up(10*30/7)+2 = 45 trips; 360d independent single-step = round_half_up(10*360/7)+24 = 514+24 = 538 trips.",
+        "30d Peak 174,150p saves 19,350p; 360d Peak 538*3870 = 2,082,060p (saves 231,340p); deposit payback ceil(5000*45/19350) = 12 trips."
+      ]
+    },
+    {
+      "id": "IN-DMRC-02-SHORT-COMMUTE-PEAK",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-Slab-2-5km-Peak-10pct"
+      ],
+      "input": {
+        "distanceSlab": "km2_5",
+        "timingProfile": "peak",
+        "monSatDays": "4",
+        "sundayDays": "0",
+        "extraTrips30d": "2"
+      },
+      "expected": {
+        "normalBasePaise": "2100",
+        "sundayBasePaise": "1100",
+        "normalCardPeakPaise": "1890",
+        "normalCardOffPeakPaise": "1680",
+        "sundayCardPaise": "990",
+        "weeklyCommuteDays": "4",
+        "monSatTrips30d": "34",
+        "normalTrips30d": "36",
+        "sundayTrips30d": "0",
+        "totalTrips30d": "36",
+        "tokenTotalPaise": "75600",
+        "cardPeakTotalPaise": "68040",
+        "cardOffPeakTotalPaise": "60480",
+        "selectedCardTotalPaise": "68040",
+        "savingsVsTokenPaise": "7560",
+        "offPeakUpsidePaise": "7560",
+        "costPerTripPaise": "1890",
+        "annualSelectedCardPaise": "822150",
+        "depositPaybackTrips": "24"
+      },
+      "derivation": [
+        "2-5 km slab: Rs 21 Normal (Peak Rs 18.90, Off-Peak Rs 16.80), Rs 11 Sunday.",
+        "4 d/wk: 30d = 36 trips (Peak 68,040p); 360d = 411+24 = 435 trips (Peak 822,150p)."
+      ]
+    },
+    {
+      "id": "IN-DMRC-03-OFFPEAK-STUDENT-WITH-SUNDAY",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-Slab-5-12km-OffPeak-Plus-Sunday"
+      ],
+      "input": {
+        "distanceSlab": "km5_12",
+        "timingProfile": "offpeak",
+        "monSatDays": "5",
+        "sundayDays": "1",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "normalBasePaise": "3200",
+        "sundayBasePaise": "2100",
+        "normalCardPeakPaise": "2880",
+        "normalCardOffPeakPaise": "2560",
+        "sundayCardPaise": "1890",
+        "weeklyCommuteDays": "6",
+        "monSatTrips30d": "43",
+        "normalTrips30d": "43",
+        "sundayTrips30d": "9",
+        "totalTrips30d": "52",
+        "offPeakTrips30d": "43",
+        "peakNormalTrips30d": "0",
+        "tokenTotalPaise": "156500",
+        "cardPeakTotalPaise": "140850",
+        "cardOffPeakTotalPaise": "127090",
+        "selectedCardTotalPaise": "127090",
+        "savingsVsTokenPaise": "29410",
+        "offPeakBonusEarnedPaise": "13760",
+        "offPeakUpsidePaise": "0",
+        "costPerTripPaise": "2444",
+        "annualSelectedCardPaise": "1510510",
+        "annualSavingsVsTokenPaise": "350590",
+        "depositPaybackTrips": "9"
+      },
+      "derivation": [
+        "5-12 km slab: 43 Mon-Sat trips (Rs 32 -> Rs 25.60 off-peak) + 9 Sunday trips (Rs 21 -> Rs 18.90 card, no off-peak stack).",
+        "30d Off-Peak Card 127,090p saves 29,410p (payback ceil(5000*52/29410) = 9 trips); 360d = 514 Mon-Sat + 103 Sun = 1,510,510p."
+      ]
+    },
+    {
+      "id": "IN-DMRC-04-LONG-CORRIDOR-MIXED",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-Slab-32kmPlus-Mixed-1P1OP"
+      ],
+      "input": {
+        "distanceSlab": "km32_plus",
+        "timingProfile": "mixed",
+        "monSatDays": "5",
+        "sundayDays": "0",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "normalBasePaise": "6400",
+        "sundayBasePaise": "5400",
+        "normalCardPeakPaise": "5760",
+        "normalCardOffPeakPaise": "5120",
+        "sundayCardPaise": "4860",
+        "normalTrips30d": "43",
+        "offPeakTrips30d": "21",
+        "peakNormalTrips30d": "22",
+        "tokenTotalPaise": "275200",
+        "cardPeakTotalPaise": "247680",
+        "cardOffPeakTotalPaise": "220160",
+        "selectedCardTotalPaise": "234240",
+        "savingsVsTokenPaise": "40960",
+        "offPeakBonusEarnedPaise": "13440",
+        "offPeakUpsidePaise": "14080",
+        "costPerTripPaise": "5447",
+        "depositPaybackTrips": "6"
+      },
+      "derivation": [
+        ">32 km slab (Rs 64 -> Rs 57.60 Peak / Rs 51.20 Off-Peak): 43 mixed trips = 21 off-peak + 22 peak = 234,240p.",
+        "Saves 40,960p vs Token 275,200p (payback ceil(5000*43/40960) = 6 trips)."
+      ]
+    },
+    {
+      "id": "IN-DMRC-05-SLAB-0-2KM-OFFPEAK",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-Slab-0-2km-OffPeak"
+      ],
+      "input": {
+        "distanceSlab": "km0_2",
+        "timingProfile": "offpeak",
+        "monSatDays": "0",
+        "sundayDays": "0",
+        "extraTrips30d": "10"
+      },
+      "expected": {
+        "normalBasePaise": "1100",
+        "sundayBasePaise": "1100",
+        "normalCardPeakPaise": "990",
+        "normalCardOffPeakPaise": "880",
+        "sundayCardPaise": "990",
+        "totalTrips30d": "10",
+        "tokenTotalPaise": "11000",
+        "cardPeakTotalPaise": "9900",
+        "cardOffPeakTotalPaise": "8800",
+        "selectedCardTotalPaise": "8800",
+        "savingsVsTokenPaise": "2200",
+        "offPeakBonusEarnedPaise": "1100",
+        "depositPaybackTrips": "23"
+      },
+      "derivation": [
+        "0-2 km slab: Rs 11 Normal & Sunday -> Peak Rs 9.90 (990p), Off-Peak Rs 8.80 (880p).",
+        "10 off-peak trips = 8,800p vs Token 11,000p (saves 2,200p = 20% exactly; payback ceil(5000*10/2200) = 23 trips)."
+      ]
+    },
+    {
+      "id": "IN-DMRC-06-SLAB-21-32KM-OFFPEAK",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-Slab-21-32km-OffPeak"
+      ],
+      "input": {
+        "distanceSlab": "km21_32",
+        "timingProfile": "offpeak",
+        "monSatDays": "5",
+        "sundayDays": "0",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "normalBasePaise": "5400",
+        "sundayBasePaise": "4300",
+        "normalCardPeakPaise": "4860",
+        "normalCardOffPeakPaise": "4320",
+        "sundayCardPaise": "3870",
+        "totalTrips30d": "43",
+        "tokenTotalPaise": "232200",
+        "cardPeakTotalPaise": "208980",
+        "cardOffPeakTotalPaise": "185760",
+        "selectedCardTotalPaise": "185760",
+        "savingsVsTokenPaise": "46440",
+        "depositPaybackTrips": "5"
+      },
+      "derivation": [
+        "21-32 km slab: Rs 54 Normal -> Rs 48.60 Peak / Rs 43.20 Off-Peak; 43 trips = 185,760p vs 232,200p (payback 5 trips)."
+      ]
+    },
+    {
+      "id": "IN-DMRC-07-SUNDAY-ONLY-NO-OFFPEAK-STACK",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-Sunday-Holiday-No-OffPeak-Stack-Rule"
+      ],
+      "input": {
+        "distanceSlab": "km12_21",
+        "timingProfile": "offpeak",
+        "monSatDays": "0",
+        "sundayDays": "1",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "normalTrips30d": "0",
+        "sundayTrips30d": "9",
+        "totalTrips30d": "9",
+        "offPeakTrips30d": "0",
+        "tokenTotalPaise": "28800",
+        "cardPeakTotalPaise": "25920",
+        "cardOffPeakTotalPaise": "25920",
+        "selectedCardTotalPaise": "25920",
+        "savingsVsTokenPaise": "2880",
+        "offPeakBonusEarnedPaise": "0",
+        "offPeakUpsidePaise": "0",
+        "annualSelectedCardPaise": "296640",
+        "annualSavingsVsTokenPaise": "32960",
+        "depositPaybackTrips": "16",
+        "cheapestOptionCode": "1"
+      },
+      "derivation": [
+        "Sunday-only (9 trips/30d, 103 trips/360d on Rs 32 Sunday slab): standard 10% Smart Card discount applies (Rs 28.80), NO extra 10% off-peak stack.",
+        "Peak and Off-Peak tie identically at 25,920p (cheapestOptionCode = 1); 360d = 103*2880 = 296,640p; deposit payback ceil(5000*9/2880) = 16 trips."
+      ]
+    },
+    {
+      "id": "IN-DMRC-08-SUNDAY-ONLY-KM2_5-REDUCED-SLAB",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-Sunday-2-5km-Rs11-Payback46"
+      ],
+      "input": {
+        "distanceSlab": "km2_5",
+        "timingProfile": "offpeak",
+        "monSatDays": "0",
+        "sundayDays": "1",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "sundayBasePaise": "1100",
+        "sundayCardPaise": "990",
+        "totalTrips30d": "9",
+        "tokenTotalPaise": "9900",
+        "cardPeakTotalPaise": "8910",
+        "cardOffPeakTotalPaise": "8910",
+        "savingsVsTokenPaise": "990",
+        "annualSelectedCardPaise": "101970",
+        "annualSavingsVsTokenPaise": "11330",
+        "depositPaybackTrips": "46",
+        "cheapestOptionCode": "1"
+      },
+      "derivation": [
+        "2-5 km Sunday slab drops from Rs 21 to Rs 11 (Rs 1.10/trip card saving); 9 trips/30d = 8,910p; 103 trips/360d = 101,970p.",
+        "Scenario-accurate Rs 50 deposit payback: ceil(5000 * 9 / 990) = 46 trips (NOT 24 from Mon-Sat slab)."
+      ]
+    },
+    {
+      "id": "IN-DMRC-09-ZERO-TRIPS-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-ZeroTrips-SafeDivision"
+      ],
+      "input": {
+        "distanceSlab": "km12_21",
+        "timingProfile": "peak",
+        "monSatDays": "0",
+        "sundayDays": "0",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "0",
+        "totalTrips30d": "0",
+        "tokenTotalPaise": "0",
+        "cardPeakTotalPaise": "0",
+        "cardOffPeakTotalPaise": "0",
+        "selectedCardTotalPaise": "0",
+        "savingsVsTokenPaise": "0",
+        "costPerTripPaise": "0",
+        "annualSelectedCardPaise": "0",
+        "depositPaybackTrips": "12",
+        "cheapestOptionCode": "0"
+      },
+      "derivation": [
+        "0 trips/30d -> all totals 0p, costPerTripPaise returns 0 without division by zero, fallback deposit payback = 12 trips."
+      ]
+    },
+    {
+      "id": "IN-DMRC-10-SINGLE-TRIP-FLAT-20PCT-VERIFY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-NCMC-4thFFC-8.3-Flat-20pct-OffPeak"
+      ],
+      "input": {
+        "distanceSlab": "km12_21",
+        "timingProfile": "offpeak",
+        "monSatDays": "0",
+        "sundayDays": "0",
+        "extraTrips30d": "1"
+      },
+      "expected": {
+        "totalTrips30d": "1",
+        "tokenTotalPaise": "4300",
+        "cardPeakTotalPaise": "3870",
+        "cardOffPeakTotalPaise": "3440",
+        "selectedCardTotalPaise": "3440",
+        "savingsVsTokenPaise": "860",
+        "offPeakBonusEarnedPaise": "430",
+        "depositPaybackTrips": "6",
+        "cheapestOptionCode": "2"
+      },
+      "derivation": [
+        "Verifies DMRC official 10%+10% = flat 20% off-peak discount (4th FFC §8.3 & DMRC NCMC page): 4300 * 80/100 = 3440p (Rs 34.40)."
+      ]
+    },
+    {
+      "id": "IN-DMRC-11-MIXED-ODD-1TRIP-FLOOR-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-Mixed-Floor-1Trip"
+      ],
+      "input": {
+        "distanceSlab": "km5_12",
+        "timingProfile": "mixed",
+        "monSatDays": "0",
+        "sundayDays": "0",
+        "extraTrips30d": "1"
+      },
+      "expected": {
+        "offPeakTrips30d": "0",
+        "peakNormalTrips30d": "1",
+        "selectedCardTotalPaise": "2880",
+        "offPeakBonusEarnedPaise": "0",
+        "offPeakUpsidePaise": "320"
+      },
+      "derivation": [
+        "1 trip in mixed mode: floor(1/2) = 0 off-peak, 1 peak = 2,880p; off-peak upside = 320p."
+      ]
+    },
+    {
+      "id": "IN-DMRC-12-MIXED-EVEN-2TRIPS-EXACT-SPLIT",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-Mixed-Exact-2Trips"
+      ],
+      "input": {
+        "distanceSlab": "km5_12",
+        "timingProfile": "mixed",
+        "monSatDays": "0",
+        "sundayDays": "0",
+        "extraTrips30d": "2"
+      },
+      "expected": {
+        "offPeakTrips30d": "1",
+        "peakNormalTrips30d": "1",
+        "tokenTotalPaise": "6400",
+        "cardPeakTotalPaise": "5760",
+        "cardOffPeakTotalPaise": "5120",
+        "selectedCardTotalPaise": "5440",
+        "savingsVsTokenPaise": "960",
+        "offPeakBonusEarnedPaise": "320",
+        "offPeakUpsidePaise": "320"
+      },
+      "derivation": [
+        "2 trips in mixed mode: 1 peak (2880p) + 1 off-peak (2560p) = 5,440p."
+      ]
+    },
+    {
+      "id": "IN-DMRC-13-MAX-BOUNDARY-7DAYS-30EXTRA",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-MaxBoundary-90Trips"
+      ],
+      "input": {
+        "distanceSlab": "km32_plus",
+        "timingProfile": "offpeak",
+        "monSatDays": "6",
+        "sundayDays": "1",
+        "extraTrips30d": "30"
+      },
+      "expected": {
+        "weeklyCommuteDays": "7",
+        "monSatTrips30d": "51",
+        "normalTrips30d": "81",
+        "sundayTrips30d": "9",
+        "totalTrips30d": "90",
+        "tokenTotalPaise": "567000",
+        "cardPeakTotalPaise": "510300",
+        "cardOffPeakTotalPaise": "458460",
+        "selectedCardTotalPaise": "458460",
+        "savingsVsTokenPaise": "108540",
+        "offPeakBonusEarnedPaise": "51840",
+        "costPerTripPaise": "5094",
+        "annualSelectedCardPaise": "5502820"
+      },
+      "derivation": [
+        "Max bounds (6 Mon-Sat + 1 Sun = 7 d/wk, +30 extra): 30d = 81 Normal + 9 Sun = 90 trips (458,460p, 5,094p/trip).",
+        "360d independent single-step = 617+360 = 977 Normal + 103 Sun = 5,502,820p."
+      ]
+    },
+    {
+      "id": "IN-DMRC-14-SIX-MON-SAT-NO-SUNDAY",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-SixDayWeek-21-32km"
+      ],
+      "input": {
+        "distanceSlab": "km21_32",
+        "timingProfile": "peak",
+        "monSatDays": "6",
+        "sundayDays": "0",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "6",
+        "normalTrips30d": "51",
+        "sundayTrips30d": "0",
+        "totalTrips30d": "51",
+        "tokenTotalPaise": "275400",
+        "cardPeakTotalPaise": "247860",
+        "cardOffPeakTotalPaise": "220320",
+        "savingsVsTokenPaise": "27540",
+        "offPeakUpsidePaise": "27540"
+      },
+      "derivation": [
+        "6 Mon-Sat d/wk = 51 trips on Rs 54 slab -> Peak 247,860p, Off-Peak 220,320p (upside 27,540p)."
+      ]
+    },
+    {
+      "id": "IN-DMRC-15-HYBRID-3DAYS-MIXED-SUNDAY",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-Hybrid-3d-Mixed-Sun"
+      ],
+      "input": {
+        "distanceSlab": "km12_21",
+        "timingProfile": "mixed",
+        "monSatDays": "3",
+        "sundayDays": "1",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "4",
+        "monSatTrips30d": "26",
+        "normalTrips30d": "26",
+        "sundayTrips30d": "9",
+        "totalTrips30d": "35",
+        "offPeakTrips30d": "13",
+        "peakNormalTrips30d": "13",
+        "tokenTotalPaise": "140600",
+        "cardPeakTotalPaise": "126540",
+        "cardOffPeakTotalPaise": "115360",
+        "selectedCardTotalPaise": "120950",
+        "savingsVsTokenPaise": "19650",
+        "offPeakBonusEarnedPaise": "5590",
+        "offPeakUpsidePaise": "5590"
+      },
+      "derivation": [
+        "3 Mon-Sat d/wk (26 trips: 13 peak + 13 off-peak) + 1 Sun (9 trips) = 35 trips -> 120,950p vs Token 140,600p."
+      ]
+    },
+    {
+      "id": "IN-DMRC-16-KM0_2-MON-SAT-PLUS-SUNDAY",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-dmrc-2025-2026",
+      "sourceRefs": [
+        "DMRC-2025-08-25-Slab-0-2km-SingleStep360d"
+      ],
+      "input": {
+        "distanceSlab": "km0_2",
+        "timingProfile": "peak",
+        "monSatDays": "1",
+        "sundayDays": "1",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "monSatTrips30d": "9",
+        "sundayTrips30d": "9",
+        "totalTrips30d": "18",
+        "tokenTotalPaise": "19800",
+        "cardPeakTotalPaise": "17820",
+        "cardOffPeakTotalPaise": "16830",
+        "savingsVsTokenPaise": "1980",
+        "offPeakUpsidePaise": "990",
+        "annualSelectedCardPaise": "203940",
+        "annualSavingsVsTokenPaise": "22660"
+      },
+      "derivation": [
+        "0-2 km slab (Rs 11 Normal & Sunday): 1 Mon-Sat + 1 Sun = 9+9 = 18 trips/30d; independent 360d = 103+103 = 206 trips (203,940p, NOT 216*990)."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "IN-DMRC-AMOUNT-001: Exact INR paise parser (0..100000.00 INR, moneyDigits=2) rejecting commas, >2 decimals, and negatives",
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "10000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,935.00",
+        null
+      ],
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "11.00",
+          1100
+        ],
+        [
+          "34.40",
+          3440
+        ],
+        [
+          "64.00",
+          6400
+        ],
+        [
+          "43.005",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "monSatDaysField": {
+        "basis": "IN-DMRC-FIELD-MONSAT-001: monSatDays accepts whole integers 0..6 and retracts weeklyCommuteDays on empty, negative, decimal, or >6",
+        "field": "monSatDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "5",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "3.5",
+            null
+          ],
+          [
+            "7",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "6",
+            6
+          ]
+        ]
+      },
+      "sundayDaysField": {
+        "basis": "IN-DMRC-FIELD-SUNDAY-001: sundayDays accepts whole integers 0..1 (keeping monSat+sunday <= 7) and retracts on invalid values",
+        "field": "sundayDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "0",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "0.5",
+            null
+          ],
+          [
+            "2",
+            null
+          ],
+          [
+            "0",
+            5
+          ],
+          [
+            "1",
+            6
+          ]
+        ]
+      },
+      "extraTripsField": {
+        "basis": "IN-DMRC-FIELD-EXTRA-001: extraTrips30d accepts whole integers 0..30 and retracts totalTrips30d on invalid values",
+        "field": "extraTrips30d",
+        "outputId": "totalTrips30d",
+        "valid": [
+          "2",
+          45
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ],
+          [
+            "31",
+            null
+          ],
+          [
+            "0",
+            43
+          ],
+          [
+            "30",
+            73
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "sundayOnlyNoOffPeakStackBoundary": {
+        "basis": "IN-DMRC-BOUNDARY-SUN-NOSTACK: With 0 Mon-Sat days, cheapestOptionCode flips from 0 (0 trips) to 1 (Sunday-only exact tie where Peak==OffPeak) and to 2 when 1 extra Mon-Sat trip activates 20% off-peak",
+        "field": "extraTrips30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "distanceSlab": "km12_21",
+            "timingProfile": "offpeak",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "distanceSlab": "km12_21",
+            "timingProfile": "offpeak",
+            "monSatDays": "0",
+            "sundayDays": "1",
+            "extraTrips30d": "0"
+          },
+          1
+        ],
+        "after": [
+          {
+            "distanceSlab": "km12_21",
+            "timingProfile": "offpeak",
+            "monSatDays": "0",
+            "sundayDays": "1",
+            "extraTrips30d": "1"
+          },
+          2
+        ]
+      },
+      "mixedFloorOddToEvenBoundary": {
+        "basis": "IN-DMRC-BOUNDARY-MIXED-SPLIT: Mixed (1P+1OP) offPeakTrips30d uses floor(normalTrips30d/2): 0 at 1 trip, 1 at 2 trips, 1 at 3 trips",
+        "field": "extraTrips30d",
+        "outputId": "offPeakTrips30d",
+        "before": [
+          {
+            "distanceSlab": "km5_12",
+            "timingProfile": "mixed",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "1"
+          },
+          0
+        ],
+        "at": [
+          {
+            "distanceSlab": "km5_12",
+            "timingProfile": "mixed",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "2"
+          },
+          1
+        ],
+        "after": [
+          {
+            "distanceSlab": "km5_12",
+            "timingProfile": "mixed",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "3"
+          },
+          1
+        ]
+      },
+      "km12_21PeakToOffPeakFlat20Boundary": {
+        "basis": "IN-DMRC-BOUNDARY-20PCT: Single ₹43 trip shifts from ₹38.70 (Peak −10%) to ₹73.10 (2 Mixed trips) to ₹34.40 (Off-Peak 10%+10% = flat 20% off)",
+        "field": "timingProfile",
+        "outputId": "selectedCardTotalPaise",
+        "before": [
+          {
+            "distanceSlab": "km12_21",
+            "timingProfile": "peak",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "1"
+          },
+          3870
+        ],
+        "at": [
+          {
+            "distanceSlab": "km12_21",
+            "timingProfile": "mixed",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "2"
+          },
+          7310
+        ],
+        "after": [
+          {
+            "distanceSlab": "km12_21",
+            "timingProfile": "offpeak",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "1"
+          },
+          3440
+        ]
+      },
+      "km32PlusSlabDiscountBoundary": {
+        "basis": "IN-DMRC-BOUNDARY-MAXSLAB: Off-Peak (−20%) across top 3 slabs yields ₹34.40 (12–21 km), ₹43.20 (21–32 km), and ₹51.20 (>32 km)",
+        "field": "distanceSlab",
+        "outputId": "normalCardOffPeakPaise",
+        "before": [
+          {
+            "distanceSlab": "km12_21",
+            "timingProfile": "offpeak",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "1"
+          },
+          3440
+        ],
+        "at": [
+          {
+            "distanceSlab": "km21_32",
+            "timingProfile": "offpeak",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "1"
+          },
+          4320
+        ],
+        "after": [
+          {
+            "distanceSlab": "km32_plus",
+            "timingProfile": "offpeak",
+            "monSatDays": "0",
+            "sundayDays": "0",
+            "extraTrips30d": "1"
+          },
+          5120
+        ]
+      }
+    }
+  }
+}
