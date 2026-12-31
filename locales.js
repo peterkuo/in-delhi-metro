@@ -156,7 +156,7 @@ const messages = {
     pastUnavailable: 'ऑफ़लाइन होने पर संस्करण इतिहास उपलब्ध नहीं है।',
     installApple: 'Safari में खोलें, Share दबाएँ और “Add to Home Screen” चुनें।',
     installAndroid: 'Chrome में खोलें, मेनू खोलें और “Install app” या “Add to Home screen” चुनें।',
-    author: 'TaiOne द्वारा निर्मित · 100% स्थानीय कैलकुलेटर · ओपन सोर्स (MIT)',
+    author: "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
     moreApps: 'TaiOne के और ऐप देखें ↗',
     moreAppsAria: 'TaiOne के अधिक ऐप देखें',
     feedback: 'बग रिपोर्ट / सुझाव / विचार'
@@ -318,7 +318,7 @@ const messages = {
     pastUnavailable: 'Version history is unavailable offline.',
     installApple: 'Open in Safari, tap Share, then choose “Add to Home Screen”.',
     installAndroid: 'Open in Chrome, open the menu, then choose “Install app” or “Add to Home screen”.',
-    author: 'Built by TaiOne · 100% local calculator · Open source (MIT)',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     moreApps: 'More apps by TaiOne ↗',
     moreAppsAria: 'Discover more apps by TaiOne',
     feedback: 'Report a bug / suggestion / idea'
